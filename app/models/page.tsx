@@ -1,0 +1,7 @@
+import { Container } from "../../components/Container";
+import { SectionHeading } from "../../components/SectionHeading";
+import { models } from "../../data/models";
+
+export default function ModelsPage() {
+  return <section className="py-20 sm:py-28"><Container><SectionHeading eyebrow="The landscape / 007" title="Models, mapped." description="A practical snapshot of the model families shaping how modern AI gets built and used." /><div className="mt-14 overflow-x-auto border border-white/10"><div className="min-w-[680px]"><div className="grid grid-cols-[1.1fr_1fr_1.25fr_0.7fr] gap-6 border-b border-white/10 px-6 py-4 text-[11px] uppercase tracking-[0.16em] text-slate-500"><span>Model</span><span>Organization / type</span><span>Strengths</span><span>Status</span></div>{models.map((model) => <div key={model.name} className="grid grid-cols-[1.1fr_1fr_1.25fr_0.7fr] gap-6 border-b border-white/10 px-6 py-6 last:border-0"><div><h2 className="text-xl text-white">{model.name}</h2></div><div><p className="text-sm text-slate-300">{model.organization}</p><p className="mt-1 text-xs text-slate-500">{model.type}</p></div><div className="flex flex-wrap gap-2">{model.strengths.map((strength) => <span key={strength} className="text-xs text-slate-400">{strength}</span>)}</div><span className={`text-xs uppercase tracking-[0.14em] ${model.status === "Open" ? "text-emerald-300" : "text-violet-300"}`}>{model.status}</span></div>)}</div></div></Container></section>;
+}
